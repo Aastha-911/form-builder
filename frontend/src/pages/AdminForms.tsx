@@ -20,7 +20,7 @@ export default function AdminForms() {
         Admin Forms
       </Text>
 
-      <Link to="/admin/form/new">
+      <Link to="/admin/forms/new">
         <Button colorScheme="blue" mb={4}>
           Create New Form
         </Button>
@@ -31,7 +31,7 @@ export default function AdminForms() {
           <Box key={form._id} p={4} borderWidth={1} borderRadius="md">
             <Text fontWeight="bold">{form.title}</Text>
 
-            <Link to={`/admin/form/${form._id}`}>
+            <Link to={`/admin/forms/${form._id}`}>
               <Button mt={2} size="sm" colorScheme="green">
                 Edit
               </Button>

@@ -1,3 +1,16 @@
+// Option used inside select, radio, checkbox
+export interface FieldOption {
+  label: string;
+  value: string;
+  children?: FieldOption[]; // nested options
+}
+
+export interface FieldValidation {
+  min?: number;
+  max?: number;
+  regex?: string;
+}
+
 export interface Field {
   _id?: string;
   label: string;
@@ -5,12 +18,13 @@ export interface Field {
   name: string;
   required: boolean;
   order: number;
-  options?: string[];
-  validation?: {
-    min?: number;
-    max?: number;
-    regex?: string;
-  };
+
+  // For select / radio / checkbox
+  options?: FieldOption[];
+
+  // Nested fields (conditional sections)
+  nestedFields?: Field[];
+  validation?: FieldValidation;
 }
 
 export interface Form {

@@ -1,44 +1,100 @@
-import { Input, Textarea, Checkbox, Select, Text } from "@chakra-ui/react";
+import {
+  Input,
+  Textarea,
+  Checkbox,
+  Select,
+  Text,
+  RadioGroup,
+  Stack,
+  Radio,
+} from "@chakra-ui/react";
 
-export default function DynamicField({ field, register }: any) {
+interface Option {
+  label: string;
+  value: string;
+  children?: Option[];
+}
+
+interface Field {
+  name: string;
+  label: string;
+  type: string;
+  options?: Option[];
+}
+
+interface Props {
+  field: Field;
+  register: any;
+}
+
+export default function DynamicField({ field, register }: Props) {
   return (
-    <div>
-      <Text mb={1}>{field.label}</Text>
+    <div style={{ marginBottom: "1rem" }}>
+      <Text fontWeight="medium" mb={1}>
+        {field.label}
+      </Text>
 
+      {/* TEXT */}
       {field.type === "text" && <Input {...register(field.name)} />}
+
+      {/* NUMBER */}
       {field.type === "number" && (
         <Input type="number" {...register(field.name)} />
       )}
+
+      {/* EMAIL */}
       {field.type === "email" && (
         <Input type="email" {...register(field.name)} />
       )}
+
+      {/* DATE */}
       {field.type === "date" && <Input type="date" {...register(field.name)} />}
+
+      {/* TEXTAREA */}
       {field.type === "textarea" && <Textarea {...register(field.name)} />}
 
+      {/* SELECT */}
       {field.type === "select" && (
-        <Select {...register(field.name)}>
-          {field.options?.map((opt: string, i: number) => (
-            <option key={i} value={opt}>
-              {opt}
+        <Select placeholder="Select option" {...register(field.name)}>
+          {field.options?.map((opt) => (
+            <option key={opt.value} value={opt.value}>
+              {opt.label}
             </option>
           ))}
         </Select>
       )}
 
-      {field.type === "radio" &&
-        field.options?.map((opt: string, i: number) => (
-          <label key={i}>
-            <input type="radio" value={opt} {...register(field.name)} />
-            {opt}
-          </label>
-        ))}
+      {/* RADIO GROUP */}
+      {field.type === "radio" && (
+        <RadioGroup>
+          <Stack direction="column">
+            {field.options?.map((opt) => (
+              <Radio
+                key={opt.value}
+                value={opt.value}
+                {...register(field.name)}
+              >
+                {opt.label}
+              </Radio>
+            ))}
+          </Stack>
+        </RadioGroup>
+      )}
 
-      {field.type === "checkbox" &&
-        field.options?.map((opt: string, i: number) => (
-          <Checkbox key={i} value={opt} {...register(field.name)}>
-            {opt}
-          </Checkbox>
-        ))}
+      {/* CHECKBOX GROUP */}
+      {field.type === "checkbox" && (
+        <Stack direction="column">
+          {field.options?.map((opt) => (
+            <Checkbox
+              key={opt.value}
+              value={opt.value}
+              {...register(field.name)}
+            >
+              {opt.label}
+            </Checkbox>
+          ))}
+        </Stack>
+      )}
     </div>
   );
 }

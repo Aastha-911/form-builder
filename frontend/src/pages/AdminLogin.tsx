@@ -13,7 +13,7 @@ export default function AdminLogin() {
 
       await adminLogin(email, password);
 
-      window.location.href = "/admin/forms"; // redirect
+      window.location.href = "/admin"; // redirect
     } catch (err: any) {
       setError(err.response?.data?.message || "Login failed");
     }
